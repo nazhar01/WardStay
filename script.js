@@ -2,7 +2,7 @@
 
 const updateButton = document.getElementById("updateBtn");
 const patientStatus = document.getElementById("patient-status");
-const timeline = document.getElementById("timeline");
+const timeline = document.getElementById("timelineDetails");
 
 let doctorUpdateAdded = false;
 
@@ -14,16 +14,52 @@ updateButton.addEventListener("click", function () {
 
       if (!doctorUpdateAdded) {
          timeline.innerHTML +=
-            "<li><strong>11:30 AM:</strong> Doctor completed today's rounds.</li>";
+            `<li data-type="doctor"> <strong>11:30 AM:</strong> Doctor completed today's rounds.</li>`;
+
+         const newDoctorEntry = timeline.lastElementChild;
+         const selectedType = document.getElementById("timelineFilter").value;
+         newDoctorEntry.hidden = selectedType !== "all" && selectedType !== "doctor";
 
          doctorUpdateAdded = true;
       }
 
       updateButton.textContent = "Updated ✓";
       updateButton.disabled = true;
+
+      localStorage.setItem("wardStayDoctorUpdated", "true");
    }
 
 });
+
+const savedDoctorUpdate = localStorage.getItem("wardStayDoctorUpdated");
+
+if (savedDoctorUpdate === "true") {
+   patientStatus.textContent = "Doctor has completed today's rounds.";
+
+   timeline.innerHTML =
+      `<li data-type="doctor"> <strong>11:30 AM:</strong> Doctor completed today's rounds.</li>`;
+
+   doctorUpdateAdded = true;
+
+   updateButton.textContent = "Updated ✓";
+   updateButton.disabled = true;
+}
+
+const timelineFilter = document.getElementById("timelineFilter");
+
+timelineFilter.addEventListener("change", function () {
+   const selectedType = timelineFilter.value;
+   const entries = timeline.querySelectorAll("li");
+
+   entries.forEach(function (entry) {
+      if (selectedType === "all" || entry.dataset.type === selectedType) {
+         entry.hidden = false;
+      } else {
+         entry.hidden = true;
+      }
+   });
+});
+
 /* ---------- DASHBOARD NAVIGATION ---------- */
 
 const dashboardButton = document.getElementById("dashboardBtn");
@@ -206,23 +242,67 @@ if (savedPatientName !== null) {
 /* ---------- MEDICATION VIEW ---------- */
 const medStatus1 = document.getElementById("medStatus1");
 const markTakenBtn1 = document.getElementById("markTakenBtn1");
+const medicationEvents = JSON.parse(
+   localStorage.getItem("wardStayMedicationEvents")
+) || [];
 
 markTakenBtn1.addEventListener("click", function () {
 
    if (medStatus1.textContent === "Pending") {
       medStatus1.textContent = "Taken";
+      markTakenBtn1.textContent = "Mark Pending";
    } else {
       medStatus1.textContent = "Pending";
+      markTakenBtn1.textContent = "Mark Taken";
    }
 
+   localStorage.setItem("wardStayMedStatus1", medStatus1.textContent);
+
+   const medicationEvent = {
+      type: "medication",
+      time: new Date().toLocaleString(),
+      text: "Medication status changed to " + medStatus1.textContent
+   };
+
+   medicationEvents.push(medicationEvent);
+
    localStorage.setItem(
-      "wardStayMedStatus1",
-      medStatus1.textContent
+      "wardStayMedicationEvents",
+      JSON.stringify(medicationEvents)
    );
+
+   showMedicationEvent(medicationEvent);
+});
+
+function showMedicationEvent(event) {
+   const newEntry = document.createElement("li");
+
+   newEntry.dataset.type = "medication";
+
+   newEntry.textContent =
+      event.time + " — " + event.text;
+
+   timeline.appendChild(newEntry);
+
+   const selectedType =
+      document.getElementById("timelineFilter").value;
+
+   if (selectedType !== "all" && selectedType !== "medication") {
+      newEntry.hidden = true;
+   }
+}
+
+medicationEvents.forEach(function (event) {
+   showMedicationEvent(event);
 });
 
 const savedMedStatus1 = localStorage.getItem("wardStayMedStatus1");
 
 if (savedMedStatus1 !== null) {
    medStatus1.textContent = savedMedStatus1;
+}
+if (medStatus1.textContent === "Taken") {
+   markTakenBtn1.textContent = "Mark Pending";
+} else {
+   markTakenBtn1.textContent = "Mark Taken";
 }

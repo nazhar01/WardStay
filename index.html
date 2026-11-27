@@ -2,6 +2,8 @@
 <html>
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WardStay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +27,6 @@
                 <button id="medicationBtn">💊 Medication</button>
                 <button id="notesBtn">📝 Caregiver Notes</button>
                 <button id="timelineBtn">📅 Timeline</button>
-                <button id="settingsBtn">⚙ Settings</button>
             </nav>
         </aside>
 
@@ -33,7 +34,6 @@
         <!-- MAIN CONTENT -->
         <main class="main-content">
 
-            <!-- TOP BAR -->
 
             <!-- PATIENT IDENTITY HEADER -->
             <header class="dashboard-topbar">
@@ -90,13 +90,6 @@
 
                 <!-- DASHBOARD CARDS -->
                 <section class="card-grid">
-
-                    <!-- CAREGIVER NOTES -->
-                    <div class="card">
-                        <h3>Caregiver Notes</h3>
-                        <textarea placeholder="Patient Notes"></textarea>
-                        <button>Save Notes</button>
-                    </div>
 
                     <!-- VITAL SIGNS -->
                     <div class="card">
@@ -234,13 +227,23 @@
                     <h2>Hospital Updates</h2>
                     <p>Follow important events throughout the patient's stay.</p>
 
+                    <div class="timeline-filter-group">
+                        <label for="timelineFilter">Filter Timeline:</label>
+                        <div class="custom-select-wrap">
+                            <select id="timelineFilter">
+                                <option value="all">All Updates</option>
+                                <option value="doctor">Doctor Updates</option>
+                                <option value="medication">Medication Updates</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <ul id="timelineDetails"></ul>
                 </div>
 
             </section>
-    </div>
 
-    </main>
+        </main>
 
     </div>
 
@@ -248,4 +251,4 @@
 
 </body>
 
-</html
+</html>

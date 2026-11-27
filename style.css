@@ -164,7 +164,7 @@ button:hover {
 }
 
 /* TIMELINE */
-#timeline li {
+#timelineDetails li {
     margin-bottom: 16px;
     border-left: 3px solid #5A7A68;
     padding-left: 16px;
@@ -289,6 +289,43 @@ button:hover {
     display: none;
 }
 
+/* WARDSTAY VIEW TRANSITION */
+
+@keyframes wardstayWhoosh {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animate a view when it becomes visible */
+
+.dashboard-content:not(.hidden),
+.patient-view:not(.hidden),
+.medication-view:not(.hidden),
+.notes-view:not(.hidden),
+.timeline-view:not(.hidden) {
+    animation: wardstayWhoosh 0.35s ease-out;
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-content:not(.hidden),
+    .patient-view:not(.hidden),
+    .medication-view:not(.hidden),
+    .notes-view:not(.hidden),
+    .timeline-view:not(.hidden) {
+        animation: none;
+    }
+}
+
 /* CAREGIVER NOTES */
 
 .note-card {
@@ -347,4 +384,73 @@ button:hover {
     .admission-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* TIMELINE FILTER */
+.timeline-filter-group {
+    margin: 16px 0 20px;
+}
+
+.timeline-filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2D3A34;
+}
+
+.custom-select-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+#timelineFilter {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-color: white;
+    color: #2D3A34;
+    border: 1px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 12px 44px 12px 16px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    min-width: 220px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#timelineFilter:hover {
+    border-color: #A3BF9E;
+}
+
+#timelineFilter:focus {
+    outline: none;
+    border-color: #5A7A68;
+    box-shadow: 0 0 0 3px rgba(90, 122, 104, 0.18);
+}
+
+.custom-select-wrap::after {
+    content: "⌄";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #5A7A68;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#timelineFilter option {
+    background-color: white;
+    color: #2D3A34;
+}
+
+#timelineDetails {
+    margin-top: 20px;
+    padding-left: 24px;
+    line-height: 1.8;
 }
