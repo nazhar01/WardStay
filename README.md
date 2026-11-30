@@ -82,3 +82,10 @@ I'm Nurul Afifah Azhar, a Biology graduate transitioning into software engineeri
 WardStay is part of my journey towards becoming a software developer and developing the confidence to design, build, debug, and improve applications independently.
 
 I'm continuing to study, practise, and build projects that connect technical learning with real-world problems.
+
+## 🚀 Live Demo
+
+[Launch WardStay](https://nazhar01.github.io/WardStay/)
+
+Explore the live application directly in your browser.
+No installation required.
